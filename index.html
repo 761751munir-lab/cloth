@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOIR — Tailored to Lead</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@400;500;600;700&display=swap');
+:root{--black:#090909;--cream:#f1eee6;--gold:#d8bd94;--muted:#b9b2a5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--black);color:var(--cream);font-family:Montserrat,Arial,sans-serif}button,a{font:inherit}a{color:inherit;text-decoration:none}
+header{height:104px;position:fixed;inset:0 0 auto;z-index:20;background:rgba(8,8,8,.91);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;padding:0 3.25%;border-bottom:1px solid rgba(255,255,255,.07)}
+.brand{display:flex;flex-direction:column;line-height:1}.brand-main{font:600 39px/1 'Cormorant Garamond',serif;letter-spacing:1.5px}.brand-sub{font-size:14px;letter-spacing:4px;color:var(--gold);font-weight:600;margin-top:9px}.brand-sub:before,.brand-sub:after{content:"";display:inline-block;width:15px;height:1px;background:var(--gold);vertical-align:middle;margin:0 9px}
+nav{display:flex;align-items:center;gap:58px;margin-left:70px}nav a,.nav-btn{font-size:13px;letter-spacing:4px;color:#c8c2b8;font-weight:600;background:none;border:0;cursor:pointer}nav a:hover,.nav-btn:hover{color:white}.actions{display:flex;align-items:center;gap:22px}.icon-btn{background:none;border:0;color:var(--cream);font-size:21px;cursor:pointer}.bag{font-size:13px;letter-spacing:4px;font-weight:700;display:flex;gap:10px;align-items:center}
+.dropdown{position:absolute;top:103px;left:0;width:100%;padding:32px 7%;background:#111;display:none;grid-template-columns:repeat(3,1fr);gap:25px;border-top:1px solid #29251f}.dropdown.open{display:grid}.dropdown a{font-size:12px;letter-spacing:2px;color:#cfc5b5;padding:12px 0;border-bottom:1px solid #302c26}
+.hero{min-height:100vh;padding:185px 3.25% 85px;position:relative;display:flex;align-items:flex-start;overflow:hidden;background-image:linear-gradient(90deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.72) 38%,rgba(0,0,0,.23) 100%),linear-gradient(0deg,rgba(0,0,0,.48),transparent 48%),url('https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=2200&q=90');background-size:cover;background-position:center 38%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.42),transparent 30%);pointer-events:none}.hero-content{position:relative;z-index:1;max-width:850px}.eyebrow{color:var(--gold);font-size:14px;letter-spacing:5px;font-weight:600;margin:0 0 52px}.display{font:900 clamp(90px,14vw,205px)/.82 'Barlow Condensed',Impact,sans-serif;letter-spacing:-3px;text-transform:uppercase;margin:0;max-width:820px}.display span{display:block;color:var(--gold)}.hero-bottom{position:absolute;z-index:2;left:3.25%;right:3.25%;bottom:42px;display:flex;justify-content:space-between;align-items:center}.cta{display:inline-flex;align-items:center;gap:22px;border:1px solid rgba(241,238,230,.65);padding:16px 22px;font-size:11px;letter-spacing:3px;font-weight:700;transition:.25s}.cta:hover{background:var(--cream);color:#111}.scroll{font-size:11px;letter-spacing:4px;color:#c9c2b6}.section{min-height:100vh;position:relative;display:flex;align-items:center;padding:130px 3.25%;background-size:cover;background-position:center; transition: background-image 0.6s ease-in-out;}.section:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.83),rgba(0,0,0,.27)),linear-gradient(0deg,rgba(0,0,0,.7),transparent 65%)}.section-copy{position:relative;z-index:1;max-width:560px}.chapter{font-size:14px;letter-spacing:4px;color:var(--gold);font-weight:600;margin-bottom:38px}.section h2{font:900 clamp(72px,9vw,140px)/.82 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;margin:0 0 28px;letter-spacing:-1px}.section p{max-width:410px;color:#d2cec6;font-size:13px;line-height:2;letter-spacing:.5px}.section .cta{margin-top:24px}.foundation{background-image:url('https://images.unsplash.com/photo-1603252110481-7ba873bf42ab?auto=format&fit=crop&w=2200&q=90')}.shirt{background-image:url('https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=2200&q=90')}.vest{background-image:url('https://images.unsplash.com/photo-1592878904946-b3cd8ae243d0?auto=format&fit=crop&w=2200&q=90')}.craft{background-image:url('https://images.unsplash.com/photo-1593032465175-481ac7f401a0?auto=format&fit=crop&w=2200&q=90')}
+.slide-controls{position:absolute;z-index:2;bottom:45px;left:50%;transform:translateX(-50%);display:flex;gap:17px}.dot{width:24px;height:2px;background:#6c6255;border:0;padding:0;cursor:pointer; transition: all 0.3s ease;}.dot.active{width:58px;background:#e8e0d2}.story{padding:120px 8%;background:#111;display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}.story img{width:100%;height:640px;object-fit:cover;filter:brightness(.8)}.story h2{font:800 clamp(58px,7vw,105px)/.85 'Barlow Condensed',sans-serif;margin:0 0 30px}.story p{color:#c3bdb2;font-size:13px;line-height:2;max-width:460px}.collections{padding:110px 4%;background:#e9e5dc;color:#151412}.collections-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:45px}.collections h2{font:800 clamp(55px,8vw,100px)/.85 'Barlow Condensed',sans-serif;margin:0;text-transform:uppercase}.collections-head p{letter-spacing:3px;font-size:11px}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.tile{height:520px;position:relative;overflow:hidden;background:#333}.tile img{width:100%;height:100%;object-fit:cover;transition:transform .7s;filter:brightness(.75)}.tile:hover img{transform:scale(1.05)}.tile span{position:absolute;bottom:25px;left:25px;color:white;font:800 48px 'Barlow Condensed';text-transform:uppercase}.footer{padding:70px 4%;background:#080808;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #24211d}.footer p{font-size:10px;letter-spacing:3px;color:#9e978c}.drawer{position:fixed;z-index:40;right:-420px;top:0;width:min(420px,100%);height:100vh;background:#111;padding:35px;transition:right .3s;box-shadow:-15px 0 50px #0008}.drawer.open{right:0}.drawer-top{display:flex;justify-content:space-between;align-items:center;letter-spacing:3px}.drawer p{color:#bdb6aa;font-size:13px;line-height:1.8;margin-top:55px}.overlay{position:fixed;inset:0;background:#0009;z-index:30;display:none}.overlay.open{display:block}.search-panel{position:fixed;z-index:35;top:104px;left:0;width:100%;padding:35px 5%;background:#111;display:none}.search-panel.open{display:block}.search-panel input{width:100%;background:transparent;border:0;border-bottom:1px solid #766c5d;padding:18px 0;color:white;font-size:25px;outline:0}
+@media(max-width:800px){header{height:78px;padding:0 5%}.brand-main{font-size:27px}.brand-sub{font-size:10px;letter-spacing:3px}nav{display:none}.actions{gap:13px}.hero{padding:155px 5% 80px;min-height:90vh;background-position:58% center}.eyebrow{font-size:10px;letter-spacing:3px;margin-bottom:38px}.display{font-size:clamp(75px,19vw,140px)}.hero-bottom{left:5%;right:5%;bottom:25px}.scroll{font-size:9px}.section{min-height:82vh;padding:110px 5%}.chapter{font-size:11px}.section h2{font-size:clamp(65px,15vw,100px)}.story{grid-template-columns:1fr;padding:80px 6%;gap:35px}.story img{height:430px}.tiles{grid-template-columns:1fr}.tile{height:430px}.collections{padding:80px 6%}.collections-head{display:block}.footer{display:block;text-align:center}.footer .brand{align-items:center;margin-bottom:30px}.search-panel{top:78px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#top"><span class="brand-main">NOIR</span><span class="brand-sub">COLLECTION</span></a>
+  <nav>
+    <button class="nav-btn" id="collectionBtn">COLLECTION⌄</button>
+    <a href="#craft">THE CRAFT</a><a href="#story">STORY</a>
+  </nav>
+  <div class="actions">
+    <button class="icon-btn" id="searchBtn" aria-label="Search">⌕</button>
+    <button class="icon-btn bag" id="bagBtn">♧ <span>BAG</span></button>
+  </div>
+  <div class="dropdown" id="dropdown">
+    <a href="#collections">SUITS &amp; JACKETS</a><a href="#collections">SHIRTS</a><a href="#collections">WAISTCOATS</a>
+    <a href="#collections">TROUSERS</a><a href="#collections">ACCESSORIES</a><a href="#craft">MADE TO MEASURE</a>
+  </div>
+</header>
+<div class="search-panel" id="searchPanel"><input placeholder="Search the collection..." aria-label="Search the collection"></div>
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer"><div class="drawer-top"><strong>YOUR BAG</strong><button class="icon-btn" id="closeDrawer">×</button></div><p>Your bag is currently empty.<br>Discover pieces made to define your style.</p><a class="cta" href="#collections">EXPLORE COLLECTION</a></aside>
+
+<main id="top">
+<section class="hero">
+ <div class="hero-content">
+  <p class="eyebrow">— SPRING · SUMMER · TAILORED —</p>
+  <h1 class="display">TAILORED<span>TO LEAD.</span>BUILT TO</h1>
+  <a class="cta" href="#collections">DISCOVER THE COLLECTION <b>↗</b></a>
+ </div>
+ <div class="hero-bottom"><span class="scroll">SCROLL TO DISCOVER ↓</span><span class="scroll">01 — 04</span></div>
+</section>
+
+<section class="section foundation" id="dynamic-section">
+ <div class="section-copy">
+   <div class="chapter" id="sec-chapter">01 / THE FOUNDATION</div>
+   <h2 id="sec-title">IT BEGINS<br>WITH A<br>SHIRT</h2>
+   <p id="sec-desc">Every great look starts with the right foundation. Refined fabrics, considered details and a fit that feels unmistakably yours.</p>
+   <a class="cta" href="#collections" id="sec-link">EXPLORE SHIRTS ↗</a>
+ </div>
+ <div class="slide-controls">
+   <button class="dot active" data-index="0"></button>
+   <button class="dot" data-index="1"></button>
+   <button class="dot" data-index="2"></button>
+   <button class="dot" data-index="3"></button>
+   <button class="dot" data-index="4"></button>
+ </div>
+ <span class="scroll" style="position:absolute;right:4%;bottom:48px;z-index:2">SCROLL · THE MAKING</span>
+</section>
+
+<section class="section shirt">
+ <div class="section-copy"><div class="chapter">02 / THE DETAILS</div><h2>DETAILS<br>MAKE THE<br>DIFFERENCE</h2><p>From the first stitch to the final button, every detail has a purpose. Nothing is accidental.</p><a class="cta" href="#craft">DISCOVER THE CRAFT ↗</a></div>
+ <div class="slide-controls"><button class="dot"></button><button class="dot active"></button><button class="dot"></button><button class="dot"></button><button class="dot"></button></div><span class="scroll" style="position:absolute;right:4%;bottom:48px;z-index:2">SCROLL · THE MAKING</span>
+</section>
+<section class="section vest">
+ <div class="section-copy"><div class="chapter">03 / THE VEST</div><h2>STRUCTURE<br>TAKES<br>FORM</h2><p>Sharp lines. A considered silhouette. The waistcoat brings balance, confidence and character to the modern wardrobe.</p><a class="cta" href="#collections">EXPLORE THE LOOK ↗</a></div>
+ <div class="slide-controls"><button class="dot"></button><button class="dot"></button><button class="dot active"></button><button class="dot"></button><button class="dot"></button></div><span class="scroll" style="position:absolute;right:4%;bottom:48px;z-index:2">SCROLL · THE MAKING</span>
+</section>
+<section class="section craft" id="craft">
+ <div class="section-copy"><div class="chapter">04 / THE CRAFT</div><h2>MADE WITH<br>INTENTION</h2><p>True style is never rushed. It is shaped by patience, precision and an uncompromising eye for detail.</p><a class="cta" href="#story">OUR APPROACH ↗</a></div>
+</section>
+
+<section class="story" id="story">
+ <img src="https://images.unsplash.com/photo-1592878904946-b3cd8ae243d0?auto=format&fit=crop&w=1200&q=85" alt="Tailored menswear details">
+ <div><div class="chapter">THE NOIR STORY</div><h2>CONFIDENCE<br>IN EVERY<br>DETAIL.</h2><p>NOIR Collection is built around a simple belief: the way you dress should reflect the way you lead. A modern expression of classic tailoring, made for the moments that matter.</p><a class="cta" href="#collections">DISCOVER OUR STORY ↗</a></div>
+</section>
+
+<section class="collections" id="collections">
+ <div class="collections-head"><div><p>THE EDIT / SPRING — SUMMER</p><h2>THE COLLECTION</h2></div><p>TIMELESS FORM. MODERN CHARACTER.</p></div>
+ <div class="tiles">
+  <a class="tile" href="#top"><img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=900&q=85" alt="Men's tailored suit"><span>SUITING ↗</span></a>
+  <a class="tile" href="#top"><img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=900&q=85" alt="Men's shirt"><span>SHIRTS ↗</span></a>
+  <a class="tile" href="#top"><img src="https://images.unsplash.com/photo-1592878904946-b3cd8ae243d0?auto=format&fit=crop&w=900&q=85" alt="Men's waistcoat"><span>WAISTCOATS ↗</span></a>
+ </div>
+</section>
+</main>
+<footer class="footer"><a class="brand" href="#top"><span class="brand-main">NOIR</span><span class="brand-sub">COLLECTION</span></a><p>CRAFTED FOR THE WAY YOU LEAD.</p><p>© 2026 NOIR COLLECTION</p></footer>
+<script>
+const dropdown=document.getElementById('dropdown'), overlay=document.getElementById('overlay'), drawer=document.getElementById('drawer'), search=document.getElementById('searchPanel');
+document.getElementById('collectionBtn').addEventListener('click',()=>dropdown.classList.toggle('open'));
+document.getElementById('bagBtn').addEventListener('click',()=>{drawer.classList.add('open');overlay.classList.add('open')});
+document.getElementById('closeDrawer').addEventListener('click',closePanels);
+overlay.addEventListener('click',closePanels);
+function closePanels(){drawer.classList.remove('open');overlay.classList.remove('open');dropdown.classList.remove('open')}
+document.getElementById('searchBtn').addEventListener('click',()=>search.classList.toggle('open'));
+document.querySelectorAll('.dropdown a').forEach(a=>a.addEventListener('click',()=>dropdown.classList.remove('open')));
+
+// --- NEW SLIDER LOGIC ---
+const sliderData = [
+  {
+    bg: "https://images.unsplash.com/photo-1603252110481-7ba873bf42ab?auto=format&fit=crop&w=2200&q=90",
+    chapter: "01 / THE FOUNDATION",
+    title: "IT BEGINS<br>WITH A<br>SHIRT",
+    desc: "Every great look starts with the right foundation. Refined fabrics, considered details and a fit that feels unmistakably yours.",
+    link: "EXPLORE SHIRTS ↗"
+  },
+  {
+    bg: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=2200&q=90",
+    chapter: "02 / THE DETAILS",
+    title: "DETAILS<br>MAKE THE<br>DIFFERENCE",
+    desc: "From the first stitch to the final button, every detail has a purpose. Nothing is accidental.",
+    link: "DISCOVER THE CRAFT ↗"
+  },
+  {
+    bg: "https://images.unsplash.com/photo-1592878904946-b3cd8ae243d0?auto=format&fit=crop&w=2200&q=90",
+    chapter: "03 / THE VEST",
+    title: "STRUCTURE<br>TAKES<br>FORM",
+    desc: "Sharp lines. A considered silhouette. The waistcoat brings balance, confidence and character to the modern wardrobe.",
+    link: "EXPLORE THE LOOK ↗"
+  },
+  {
+    bg: "https://images.unsplash.com/photo-1593032465175-481ac7f401a0?auto=format&fit=crop&w=2200&q=90",
+    chapter: "04 / THE CRAFT",
+    title: "MADE WITH<br>INTENTION",
+    desc: "True style is never rushed. It is shaped by patience, precision and an uncompromising eye for detail.",
+    link: "OUR APPROACH ↗"
+  },
+  {
+    bg: "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=2200&q=90",
+    chapter: "05 / THE SIGNATURE",
+    title: "YOUR STYLE<br>YOUR<br>LEGACY",
+    desc: "Step into a world of refined elegance. Tailored perfection for those who lead with confidence.",
+    link: "DISCOVER MORE ↗"
+  }
+];
+
+const dynamicSection = document.getElementById('dynamic-section');
+const secChapter = document.getElementById('sec-chapter');
+const secTitle = document.getElementById('sec-title');
+const secDesc = document.getElementById('sec-desc');
+const secLink = document.getElementById('sec-link');
+const dots = dynamicSection.querySelectorAll('.dot');
+
+dots.forEach((dot, index) => {
+  dot.addEventListener('click', () => {
+    // Update active dot
+    dots.forEach(d => d.classList.remove('active'));
+    dot.classList.add('active');
+
+    // Update Content
+    const data = sliderData[index];
+    dynamicSection.style.backgroundImage = `linear-gradient(90deg, rgba(0,0,0,.83), rgba(0,0,0,.27)), linear-gradient(0deg, rgba(0,0,0,.7), transparent 65%), url('${data.bg}')`;
+    secChapter.textContent = data.chapter;
+    secTitle.innerHTML = data.title;
+    secDesc.textContent = data.desc;
+    secLink.textContent = data.link;
+  });
+});
+</script>
+</body>
+</html>
